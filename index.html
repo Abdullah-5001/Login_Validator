@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LogIn</title>
+  </head>
+  <body>
+    <div>
+      <form onsubmit=" loginValidator(); return false;">
+        <div>
+          <div>
+            <label for="email">Email:</label>
+          </div>
+          <br />
+          <input type="email" name="email" id="email" required />
+        </div>
+        <div>
+          <div>
+            <label for="password">Password:</label>
+          </div>
+          <br />
+          <input
+            type="password"
+            name="password"
+            id="password"
+            minlength="6"
+            maxlength="12"
+            required
+          />
+        </div>
+        <br />
+        <button type="submit">Log In</button>
+      </form>
+      <div>
+        <p id="result"></p>
+      </div>
+    </div>
+
+    <script>
+      function loginValidator() {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const result = document.getElementById("result");
+        if (email && password) {
+          if (password.length >= 6 && email.includes('@')) {
+            result.textContent = `Login Success 🎉`;
+            document.getElementById("email").textContent = "";
+            document.getElementById("password").textContent = "";
+          } else {
+            result.textContent = `Login Failed 😢`;
+            document.getElementById("email").textContent = "";
+            document.getElementById("password").textContent = "";
+          }
+        } else {
+          result.textContent = `Fill out the fields for result`;
+        }
+      }
+    </script>
+  </body>
+</html>
